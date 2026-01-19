@@ -1,11 +1,9 @@
 #include <iostream>
 #include <vector>
 #include <cassert>
+#include "step0_geometry.hpp"
 
-
-// ============================================================
 // STEP 0.2: Test Suite for Module 0
-// ============================================================
 
 void testRectangleBasics() {
     std::cout << "\n=== TEST 0.1: Rectangle Creation ===" << std::endl;
@@ -13,11 +11,11 @@ void testRectangleBasics() {
     Rectangle r1(0, 0, 10, 10);
     assert(r1.isValid());
     assert(r1.area() == 100);
-    std::cout << "✓ Valid rectangle created with correct area" << std::endl;
+    std::cout << " Valid rectangle created with correct area" << std::endl;
     
     Rectangle r2(5, 5, 5, 5);  // Point
     assert(!r2.isValid());
-    std::cout << "✓ Point detected as invalid" << std::endl;
+    std::cout << " Point detected as invalid" << std::endl;
     
     Rectangle r3(10, 0, 0, 10);  // Inverted
     assert(!r3.isValid());
@@ -38,7 +36,7 @@ void testRectangleOverlap() {
     Rectangle r3(0, 0, 5, 5);
     Rectangle r4(10, 10, 15, 15);
     assert(!r3.overlaps(r4));
-    std::cout << "✓ Detects disjoint rectangles" << std::endl;
+    std::cout << " Detects disjoint rectangles" << std::endl;
     
     // Test 3: Adjacent (share edge, no overlap)
     Rectangle r5(0, 0, 5, 10);
@@ -69,9 +67,8 @@ void testEdgeCases() {
     std::cout << " Handles thin rectangles" << std::endl;
 }
 
-// ============================================================
+
 // STEP 0.3: Main Testing Function
-// ============================================================
 
 int main() {
     std::cout << "  MODULE 0: Geometry Foundations" << std::endl;
@@ -82,7 +79,7 @@ int main() {
     testEdgeCases();
     
     std::cout << "\n" << std::string(50, '=') << std::endl;
-    std::cout << "✅ MODULE 0 COMPLETE - All tests passed!" << std::endl;
+    std::cout << " MODULE 0 COMPLETE - All tests passed!" << std::endl;
     std::cout << std::string(50, '=') << std::endl;
     
     return 0;

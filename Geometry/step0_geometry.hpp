@@ -1,11 +1,13 @@
+#ifndef GEOMETRY_HPP
+#define GEOMETRY_HPP
+
 #include <iostream>
 #include <vector>
 #include <cassert>
 
 
-// ============================================================
+
 // STEP 0.1: Rectangle Structure
-// ============================================================
 
 
 struct Rectangle {
@@ -43,3 +45,6 @@ struct Rectangle {
                   << x2 << "," << y2 << ")]";
     }
 };
+
+
+#endif
