@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <cassert>
+#include "../Geometry/geometry.hpp"
 struct Event {
     int x;        // X-coordinate of the event
     int y1, y2;   // Y-interval [y1, y2) affected
@@ -27,6 +28,19 @@ struct Event {
     }
 };
 
+std::vector<Event> generateEvents(const std::vector<Rectangle>& rectangles) {
+    std::vector<Event> events;
+    
+    for (const auto& rect : rectangles) {
+        // Left edge: sweep line enters rectangle
+        events.push_back(Event(rect.x1, rect.y1, rect.y2, +1));
+        
+        // Right edge: sweep line exits rectangle  
+        events.push_back(Event(rect.x2, rect.y1, rect.y2, -1));
+    }
+    
+    return events;
+}
 
 
 
