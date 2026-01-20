@@ -286,7 +286,7 @@ void test_event_equality() {
 int main() {
     std::cout << "       MODULE 1: EVENTS - TEST SUITE         " << std::endl;
     // Run all tests
-    test_event_creation()
+    test_event_creation() ;
     test_single_rectangle_events();
     test_multiple_rectangles_events();
     test_event_sorting_by_x();
@@ -304,8 +304,7 @@ int main() {
     std::cout << "Tests passed: " << tests_passed << " / " << tests_total << std::endl;
     
     if (tests_passed == tests_total) {
-        std::cout << "\n ALL TESTS PASSED! Module 1 complete!" << std::endl;
-        std::cout << "\n  Ready for Module 2 (Coordinate Compression)" << std::endl;
+        std::cout << "\n ALL TESTS PASSED! Module 1 complete" << std::endl;
         return 0;
     } else {
         std::cout << "\n SOME TESTS FAILED!" << std::endl;
