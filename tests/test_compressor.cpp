@@ -380,10 +380,7 @@ int main() {
     std::cout << "Tests passed: " << tests_passed << " / " << tests_total << std::endl;
     
     if (tests_passed == tests_total) {
-        std::cout << "\n ALL TESTS PASSED! Module 2 complete!" << std::endl;
-        std::cout << "\n  Ready for Module 3 (Segment Tree)" << std::endl;
-        std::cout << "\n  WARNING: Module 3 is the HARDEST part!" << std::endl;
-        std::cout << "  \n  Take your time and understand it thoroughly." << std::endl;
+        std::cout << "\n ALL TESTS PASSED! Module 2 complete" << std::endl;
         return 0;
     } else {
         std::cout << "\n SOME TESTS FAILED" << std::endl;
