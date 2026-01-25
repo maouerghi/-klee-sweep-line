@@ -1,0 +1,18 @@
+# Overlapping test: Many rectangles with heavy overlap
+# Tests the algorithm's ability to handle multiple overlaps
+
+# Central large rectangle
+0 0 100 100
+
+# Smaller rectangles inside (completely contained)
+10 10 20 20
+30 30 40 40
+50 50 60 60
+70 70 80 80
+
+# Rectangles that partially overlap
+-10 -10 50 50
+50 50 110 110
+-20 40 60 120
+
+# Expected: Mainly the large rectangle with some extensions

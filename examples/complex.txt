@@ -1,0 +1,22 @@
+# Complex test case: Multiple overlapping rectangles
+# Creates interesting overlap patterns
+
+# Bottom layer
+0 0 20 10
+30 0 50 10
+
+# Middle layer (overlaps bottom)
+5 5 25 15
+35 5 55 15
+
+# Top layer (overlaps middle)
+10 10 30 20
+40 10 60 20
+
+# Small contained rectangle
+15 12 18 18
+
+# Disjoint rectangle
+70 0 80 10
+
+# Expected: Complex union with multiple overlaps
