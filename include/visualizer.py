@@ -1,5 +1,5 @@
 """
-MODULE 5: VISUALIZATION - BONUS MODULE
+MODULE 5: VISUALIZATION 
 ======================================
 
 Python visualization of the sweep line algorithm
