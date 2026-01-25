@@ -1,0 +1,53 @@
+{
+  "filename": "examples/complex.txt",
+  "num_rectangles": 8,
+  "union_area": 1000,
+  "computation_time_ms": 0.056191,
+  "rectangles": [
+    {"x1": 0, "y1": 0, "x2": 20, "y2": 10, "area": 200},
+    {"x1": 30, "y1": 0, "x2": 50, "y2": 10, "area": 200},
+    {"x1": 5, "y1": 5, "x2": 25, "y2": 15, "area": 200},
+    {"x1": 35, "y1": 5, "x2": 55, "y2": 15, "area": 200},
+    {"x1": 10, "y1": 10, "x2": 30, "y2": 20, "area": 200},
+    {"x1": 40, "y1": 10, "x2": 60, "y2": 20, "area": 200},
+    {"x1": 15, "y1": 12, "x2": 18, "y2": 18, "area": 18},
+    {"x1": 70, "y1": 0, "x2": 80, "y2": 10, "area": 100}
+  ],
+  "events": [
+    {"x": 0, "y1": 0, "y2": 10, "delta": 1},
+    {"x": 5, "y1": 5, "y2": 15, "delta": 1},
+    {"x": 10, "y1": 10, "y2": 20, "delta": 1},
+    {"x": 15, "y1": 12, "y2": 18, "delta": 1},
+    {"x": 18, "y1": 12, "y2": 18, "delta": -1},
+    {"x": 20, "y1": 0, "y2": 10, "delta": -1},
+    {"x": 25, "y1": 5, "y2": 15, "delta": -1},
+    {"x": 30, "y1": 10, "y2": 20, "delta": -1},
+    {"x": 30, "y1": 0, "y2": 10, "delta": 1},
+    {"x": 35, "y1": 5, "y2": 15, "delta": 1},
+    {"x": 40, "y1": 10, "y2": 20, "delta": 1},
+    {"x": 50, "y1": 0, "y2": 10, "delta": -1},
+    {"x": 55, "y1": 5, "y2": 15, "delta": -1},
+    {"x": 60, "y1": 10, "y2": 20, "delta": -1},
+    {"x": 70, "y1": 0, "y2": 10, "delta": 1},
+    {"x": 80, "y1": 0, "y2": 10, "delta": -1}
+  ],
+  "compressed_coords": [0, 5, 10, 12, 15, 18, 20],
+  "sweep_steps": [
+    {"step": 0, "x": 0, "prev_x": 0, "width": 0, "height": 0, "area_contrib": 0, "total_area": 0, "event_type": "enter"},
+    {"step": 1, "x": 5, "prev_x": 0, "width": 5, "height": 10, "area_contrib": 50, "total_area": 50, "event_type": "enter"},
+    {"step": 2, "x": 10, "prev_x": 5, "width": 5, "height": 15, "area_contrib": 75, "total_area": 125, "event_type": "enter"},
+    {"step": 3, "x": 15, "prev_x": 10, "width": 5, "height": 20, "area_contrib": 100, "total_area": 225, "event_type": "enter"},
+    {"step": 4, "x": 18, "prev_x": 15, "width": 3, "height": 20, "area_contrib": 60, "total_area": 285, "event_type": "exit"},
+    {"step": 5, "x": 20, "prev_x": 18, "width": 2, "height": 20, "area_contrib": 40, "total_area": 325, "event_type": "exit"},
+    {"step": 6, "x": 25, "prev_x": 20, "width": 5, "height": 15, "area_contrib": 75, "total_area": 400, "event_type": "exit"},
+    {"step": 7, "x": 30, "prev_x": 25, "width": 5, "height": 10, "area_contrib": 50, "total_area": 450, "event_type": "exit"},
+    {"step": 8, "x": 30, "prev_x": 30, "width": 0, "height": 0, "area_contrib": 0, "total_area": 450, "event_type": "enter"},
+    {"step": 9, "x": 35, "prev_x": 30, "width": 5, "height": 10, "area_contrib": 50, "total_area": 500, "event_type": "enter"},
+    {"step": 10, "x": 40, "prev_x": 35, "width": 5, "height": 15, "area_contrib": 75, "total_area": 575, "event_type": "enter"},
+    {"step": 11, "x": 50, "prev_x": 40, "width": 10, "height": 20, "area_contrib": 200, "total_area": 775, "event_type": "exit"},
+    {"step": 12, "x": 55, "prev_x": 50, "width": 5, "height": 15, "area_contrib": 75, "total_area": 850, "event_type": "exit"},
+    {"step": 13, "x": 60, "prev_x": 55, "width": 5, "height": 10, "area_contrib": 50, "total_area": 900, "event_type": "exit"},
+    {"step": 14, "x": 70, "prev_x": 60, "width": 10, "height": 0, "area_contrib": 0, "total_area": 900, "event_type": "enter"},
+    {"step": 15, "x": 80, "prev_x": 70, "width": 10, "height": 10, "area_contrib": 100, "total_area": 1000, "event_type": "exit"}
+  ]
+}

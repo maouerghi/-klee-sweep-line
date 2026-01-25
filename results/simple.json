@@ -1,0 +1,23 @@
+{
+  "filename": "examples/simple.txt",
+  "num_rectangles": 2,
+  "union_area": 175,
+  "computation_time_ms": 0.051274,
+  "rectangles": [
+    {"x1": 0, "y1": 0, "x2": 10, "y2": 10, "area": 100},
+    {"x1": 5, "y1": 5, "x2": 15, "y2": 15, "area": 100}
+  ],
+  "events": [
+    {"x": 0, "y1": 0, "y2": 10, "delta": 1},
+    {"x": 5, "y1": 5, "y2": 15, "delta": 1},
+    {"x": 10, "y1": 0, "y2": 10, "delta": -1},
+    {"x": 15, "y1": 5, "y2": 15, "delta": -1}
+  ],
+  "compressed_coords": [0, 5, 10, 15],
+  "sweep_steps": [
+    {"step": 0, "x": 0, "prev_x": 0, "width": 0, "height": 0, "area_contrib": 0, "total_area": 0, "event_type": "enter"},
+    {"step": 1, "x": 5, "prev_x": 0, "width": 5, "height": 10, "area_contrib": 50, "total_area": 50, "event_type": "enter"},
+    {"step": 2, "x": 10, "prev_x": 5, "width": 5, "height": 15, "area_contrib": 75, "total_area": 125, "event_type": "exit"},
+    {"step": 3, "x": 15, "prev_x": 10, "width": 5, "height": 10, "area_contrib": 50, "total_area": 175, "event_type": "exit"}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "filename": "examples/overlapping.txt",
+  "num_rectangles": 8,
+  "union_area": 14800,
+  "computation_time_ms": 0.068877,
+  "rectangles": [
+    {"x1": 0, "y1": 0, "x2": 100, "y2": 100, "area": 10000},
+    {"x1": 10, "y1": 10, "x2": 20, "y2": 20, "area": 100},
+    {"x1": 30, "y1": 30, "x2": 40, "y2": 40, "area": 100},
+    {"x1": 50, "y1": 50, "x2": 60, "y2": 60, "area": 100},
+    {"x1": 70, "y1": 70, "x2": 80, "y2": 80, "area": 100},
+    {"x1": -10, "y1": -10, "x2": 50, "y2": 50, "area": 3600},
+    {"x1": 50, "y1": 50, "x2": 110, "y2": 110, "area": 3600},
+    {"x1": -20, "y1": 40, "x2": 60, "y2": 120, "area": 6400}
+  ],
+  "events": [
+    {"x": -20, "y1": 40, "y2": 120, "delta": 1},
+    {"x": -10, "y1": -10, "y2": 50, "delta": 1},
+    {"x": 0, "y1": 0, "y2": 100, "delta": 1},
+    {"x": 10, "y1": 10, "y2": 20, "delta": 1},
+    {"x": 20, "y1": 10, "y2": 20, "delta": -1},
+    {"x": 30, "y1": 30, "y2": 40, "delta": 1},
+    {"x": 40, "y1": 30, "y2": 40, "delta": -1},
+    {"x": 50, "y1": -10, "y2": 50, "delta": -1},
+    {"x": 50, "y1": 50, "y2": 60, "delta": 1},
+    {"x": 50, "y1": 50, "y2": 110, "delta": 1},
+    {"x": 60, "y1": 50, "y2": 60, "delta": -1},
+    {"x": 60, "y1": 40, "y2": 120, "delta": -1},
+    {"x": 70, "y1": 70, "y2": 80, "delta": 1},
+    {"x": 80, "y1": 70, "y2": 80, "delta": -1},
+    {"x": 100, "y1": 0, "y2": 100, "delta": -1},
+    {"x": 110, "y1": 50, "y2": 110, "delta": -1}
+  ],
+  "compressed_coords": [-10, 0, 10, 20, 30, 40, 50, 60, 70, 80, 100, 110, 120],
+  "sweep_steps": [
+    {"step": 0, "x": -20, "prev_x": -20, "width": 0, "height": 0, "area_contrib": 0, "total_area": 0, "event_type": "enter"},
+    {"step": 1, "x": -10, "prev_x": -20, "width": 10, "height": 80, "area_contrib": 800, "total_area": 800, "event_type": "enter"},
+    {"step": 2, "x": 0, "prev_x": -10, "width": 10, "height": 130, "area_contrib": 1300, "total_area": 2100, "event_type": "enter"},
+    {"step": 3, "x": 10, "prev_x": 0, "width": 10, "height": 130, "area_contrib": 1300, "total_area": 3400, "event_type": "enter"},
+    {"step": 4, "x": 20, "prev_x": 10, "width": 10, "height": 130, "area_contrib": 1300, "total_area": 4700, "event_type": "exit"},
+    {"step": 5, "x": 30, "prev_x": 20, "width": 10, "height": 130, "area_contrib": 1300, "total_area": 6000, "event_type": "enter"},
+    {"step": 6, "x": 40, "prev_x": 30, "width": 10, "height": 130, "area_contrib": 1300, "total_area": 7300, "event_type": "exit"},
+    {"step": 7, "x": 50, "prev_x": 40, "width": 10, "height": 130, "area_contrib": 1300, "total_area": 8600, "event_type": "exit"},
+    {"step": 8, "x": 50, "prev_x": 50, "width": 0, "height": 120, "area_contrib": 0, "total_area": 8600, "event_type": "enter"},
+    {"step": 9, "x": 50, "prev_x": 50, "width": 0, "height": 120, "area_contrib": 0, "total_area": 8600, "event_type": "enter"},
+    {"step": 10, "x": 60, "prev_x": 50, "width": 10, "height": 120, "area_contrib": 1200, "total_area": 9800, "event_type": "exit"},
+    {"step": 11, "x": 60, "prev_x": 60, "width": 0, "height": 120, "area_contrib": 0, "total_area": 9800, "event_type": "exit"},
+    {"step": 12, "x": 70, "prev_x": 60, "width": 10, "height": 110, "area_contrib": 1100, "total_area": 10900, "event_type": "enter"},
+    {"step": 13, "x": 80, "prev_x": 70, "width": 10, "height": 110, "area_contrib": 1100, "total_area": 12000, "event_type": "exit"},
+    {"step": 14, "x": 100, "prev_x": 80, "width": 20, "height": 110, "area_contrib": 2200, "total_area": 14200, "event_type": "exit"},
+    {"step": 15, "x": 110, "prev_x": 100, "width": 10, "height": 60, "area_contrib": 600, "total_area": 14800, "event_type": "exit"}
+  ]
+}
