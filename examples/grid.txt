@@ -1,0 +1,39 @@
+# Grid pattern: 5x5 grid of rectangles
+# Some overlap, some don't - creates interesting pattern
+
+# Row 1
+0 0 15 15
+20 0 35 15
+40 0 55 15
+60 0 75 15
+80 0 95 15
+
+# Row 2
+0 20 15 35
+20 20 35 35
+40 20 55 35
+60 20 75 35
+80 20 95 35
+
+# Row 3
+0 40 15 55
+20 40 35 55
+40 40 55 55
+60 40 75 55
+80 40 95 55
+
+# Row 4
+0 60 15 75
+20 60 35 75
+40 60 55 75
+60 60 75 75
+80 60 95 75
+
+# Row 5
+0 80 15 95
+20 80 35 95
+40 80 55 95
+60 80 75 95
+80 80 95 95
+
+# Expected: Grid with gaps between rectangles
