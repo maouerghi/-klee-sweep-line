@@ -2,7 +2,7 @@
   "filename": "examples/complex.txt",
   "num_rectangles": 8,
   "union_area": 1000,
-  "computation_time_ms": 0.056191,
+  "computation_time_ms": 0.025622,
   "rectangles": [
     {"x1": 0, "y1": 0, "x2": 20, "y2": 10, "area": 200},
     {"x1": 30, "y1": 0, "x2": 50, "y2": 10, "area": 200},

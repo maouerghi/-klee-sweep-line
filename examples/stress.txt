@@ -1,0 +1,70 @@
+# Stress test: 50 random-ish rectangles
+# Tests performance and correctness with many rectangles
+
+# Horizontal strips
+0 0 100 5
+0 10 100 15
+0 20 100 25
+0 30 100 35
+0 40 100 45
+
+# Vertical strips
+0 0 5 100
+10 0 15 100
+20 0 25 100
+30 0 35 100
+40 0 45 100
+
+# Small squares scattered
+5 5 15 15
+25 25 35 35
+45 45 55 55
+65 65 75 75
+85 85 95 95
+
+# Medium rectangles
+10 10 40 40
+30 30 60 60
+50 50 80 80
+
+# Large overlapping
+20 20 70 70
+30 10 90 50
+
+# Edge cases
+0 0 1 1
+99 99 100 100
+
+# Negative coordinates
+-10 -10 10 10
+-5 -5 5 5
+
+# Large area
+-20 -20 120 120
+
+# Skinny rectangles
+50 0 51 100
+0 50 100 51
+
+# More random placements
+15 35 45 65
+55 15 85 45
+25 55 55 85
+65 55 95 85
+35 75 65 95
+5 75 35 95
+
+# Tiny rectangles
+60 60 61 61
+70 70 71 71
+80 80 81 81
+
+# Overlapping pairs
+10 80 30 95
+15 85 35 100
+
+20 5 40 20
+25 10 45 25
+
+# Final large rectangle
+-30 -30 130 130

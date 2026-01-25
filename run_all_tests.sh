@@ -3,10 +3,8 @@
 # BATCH TEST RUNNER
 # Runs all test cases and generates JSON results
 
-echo "======================================"
 echo "KLEE'S ALGORITHM - BATCH TEST RUNNER"
-echo "======================================"
-echo ""
+
 
 # Colors for output
 GREEN='\033[0;32m'
@@ -38,9 +36,9 @@ test_files=(
 echo "Found test cases:"
 for file in "${test_files[@]}"; do
     if [ -f "examples/$file" ]; then
-        echo "  ✓ $file"
+        echo "   $file"
     else
-        echo "  ✗ $file (missing)"
+        echo "   $file (missing)"
     fi
 done
 echo ""
@@ -66,7 +64,7 @@ for file in "${test_files[@]}"; do
     ./test_runner "$input_file" > "$output_file" 2>&1
     
     if [ $? -eq 0 ]; then
-        echo -e "${GREEN}  ✓ Success${NC}"
+        echo -e "${GREEN}   Success${NC}"
         
         # Extract info from JSON
         num_rects=$(grep "num_rectangles" "$output_file" | grep -o '[0-9]*')
@@ -80,7 +78,7 @@ for file in "${test_files[@]}"; do
         
         passed_tests=$((passed_tests + 1))
     else
-        echo "  ✗ Failed"
+        echo "   Failed"
     fi
     
     echo ""

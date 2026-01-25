@@ -2,7 +2,7 @@
   "filename": "examples/diagonal.txt",
   "num_rectangles": 10,
   "union_area": 964,
-  "computation_time_ms": 0.117791,
+  "computation_time_ms": 0.079782,
   "rectangles": [
     {"x1": 0, "y1": 0, "x2": 10, "y2": 10, "area": 100},
     {"x1": 8, "y1": 8, "x2": 18, "y2": 18, "area": 100},
