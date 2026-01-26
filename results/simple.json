@@ -2,7 +2,7 @@
   "filename": "examples/simple.txt",
   "num_rectangles": 2,
   "union_area": 175,
-  "computation_time_ms": 0.015108,
+  "computation_time_ms": 0.012688,
   "rectangles": [
     {"x1": 0, "y1": 0, "x2": 10, "y2": 10, "area": 100},
     {"x1": 5, "y1": 5, "x2": 15, "y2": 15, "area": 100}

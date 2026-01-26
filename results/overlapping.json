@@ -2,7 +2,7 @@
   "filename": "examples/overlapping.txt",
   "num_rectangles": 8,
   "union_area": 14800,
-  "computation_time_ms": 0.042339,
+  "computation_time_ms": 0.039922,
   "rectangles": [
     {"x1": 0, "y1": 0, "x2": 100, "y2": 100, "area": 10000},
     {"x1": 10, "y1": 10, "x2": 20, "y2": 20, "area": 100},

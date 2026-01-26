@@ -1,0 +1,328 @@
+# ============================================================================
+# KLEE SWEEP-LINE - .GITIGNORE
+# ============================================================================
+# Fichiers et dossiers à ignorer dans le contrôle de version
+
+# ============================================================================
+# EXÉCUTABLES COMPILÉS
+# ============================================================================
+
+# Programme principal
+src/main
+
+# Test runner
+test_runner
+
+# Tests compilés
+tests/test_complete
+tests/test_geometry
+tests/test_event
+tests/test_compressor
+tests/test_segment_tree
+
+# Tout autre exécutable dans tests/
+tests/test_*
+!tests/*.cpp
+
+# ============================================================================
+# FICHIERS OBJETS
+# ============================================================================
+
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+
+# ============================================================================
+# FICHIERS TEMPORAIRES DE COMPILATION
+# ============================================================================
+
+*.d
+*.dSYM/
+*.out
+*.exe
+*.stackdump
+
+# ============================================================================
+# DOSSIERS DE BUILD
+# ============================================================================
+
+build/
+bin/
+obj/
+debug/
+release/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+
+# ============================================================================
+# PYTHON
+# ============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Virtual environments
+venv/
+ENV/
+env/
+
+# ============================================================================
+# ÉDITEURS ET IDE
+# ============================================================================
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Visual Studio
+.vs/
+*.vcxproj*
+*.sln
+*.suo
+*.user
+
+# CLion / IntelliJ
+.idea/
+*.iml
+cmake-build-*/
+
+# Eclipse
+.cproject
+.project
+.settings/
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Atom
+.atom/
+
+# ============================================================================
+# SYSTÈMES D'EXPLOITATION
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*/
+
+# ============================================================================
+# RÉSULTATS ET DONNÉES TEMPORAIRES
+# ============================================================================
+
+# Résultats JSON (optionnel - décommenter si vous ne voulez pas versionner)
+# results/*.json
+
+# Logs
+*.log
+logs/
+
+# Fichiers de sortie temporaires
+output/
+temp/
+tmp/
+
+# ============================================================================
+# VISUALISATION
+# ============================================================================
+
+# Animations générées
+*.gif
+*.mp4
+*.avi
+
+# Images temporaires
+*.png
+*.jpg
+*.jpeg
+!docs/images/*.png
+!docs/images/*.jpg
+
+# ============================================================================
+# DOCUMENTATION
+# ============================================================================
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+*.xdv
+
+# PDF générés (optionnel)
+# *.pdf
+# !docs/*.pdf
+
+# Doxygen
+html/
+latex/
+Doxyfile.bak
+
+# ============================================================================
+# ARCHIVES
+# ============================================================================
+
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# ============================================================================
+# SAUVEGARDES
+# ============================================================================
+
+*.bak
+*.backup
+*.old
+*.orig
+*~
+
+# ============================================================================
+# AUTRES
+# ============================================================================
+
+# Core dumps
+core
+core.*
+
+# Profiling
+*.gcda
+*.gcno
+*.gcov
+gmon.out
+
+# Valgrind
+*.memcheck
+valgrind-*.log
+
+# GDB
+.gdb_history
+
+# Tags (ctags, etags)
+tags
+TAGS
+
+# Benchmarks
+benchmark_results/
+perf.data*
+
+# ============================================================================
+# CONFIGURATION LOCALE
+# ============================================================================
+
+# Fichiers de configuration locaux (ne pas partager)
+local_config.*
+.env
+.env.local
+
+# ============================================================================
+# NOTES
+# ============================================================================
+# Pour ignorer un fichier déjà commité:
+#   git rm --cached <file>
+#
+# Pour forcer l'ajout d'un fichier ignoré:
+#   git add -f <file>
+#
+# Pour voir tous les fichiers ignorés:
+#   git status --ignored

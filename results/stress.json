@@ -2,7 +2,7 @@
   "filename": "examples/stress.txt",
   "num_rectangles": 41,
   "union_area": 25600,
-  "computation_time_ms": 0.270192,
+  "computation_time_ms": 0.1058,
   "rectangles": [
     {"x1": 0, "y1": 0, "x2": 100, "y2": 5, "area": 500},
     {"x1": 0, "y1": 10, "x2": 100, "y2": 15, "area": 500},
