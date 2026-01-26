@@ -51,9 +51,7 @@ NC := \033[0m
 .PHONY: all clean test run visualize help
 
 all: $(MAIN_EXEC) $(TEST_RUNNER_EXEC)
-	@echo "$(GREEN)╔════════════════════════════════════════════════════╗$(NC)"
-	@echo "$(GREEN)║  ✓ BUILD COMPLET TERMINÉ                          ║$(NC)"
-	@echo "$(GREEN)╚════════════════════════════════════════════════════╝$(NC)"
+	@echo "$(GREEN)   BUILD COMPLET TERMINÉ                          $(NC)"
 	@echo ""
 	@echo "Programme principal : $(MAIN_EXEC)"
 	@echo "Test runner         : $(TEST_RUNNER_EXEC)"
@@ -63,16 +61,14 @@ all: $(MAIN_EXEC) $(TEST_RUNNER_EXEC)
 	@echo "  make test"
 
 help:
-	@echo "$(BLUE)╔════════════════════════════════════════════════════╗$(NC)"
-	@echo "$(BLUE)║  KLEE SWEEP-LINE - AIDE MAKEFILE                  ║$(NC)"
-	@echo "$(BLUE)╚════════════════════════════════════════════════════╝$(NC)"
+	@echo "$(BLUE)  KLEE SWEEP-LINE - AIDE MAKEFILE                  $(NC)"
 	@echo ""
 	@echo "$(YELLOW)Cibles principales:$(NC)"
 	@echo "  make all         - Compile tout (programme + test runner)"
 	@echo "  make main        - Compile uniquement le programme principal"
 	@echo "  make tests       - Compile tous les tests"
 	@echo "  make test        - Compile et exécute tous les tests"
-	@echo "  make interactive - Lance le mode interactif 🎮"
+	@echo "  make interactive - Lance le mode interactif "
 	@echo "  make run         - Exécute le programme principal"
 	@echo "  make batch       - Exécute les tests batch (tous les exemples)"
 	@echo "  make clean       - Nettoie les fichiers compilés"
@@ -108,9 +104,9 @@ help:
 main: $(MAIN_EXEC)
 
 $(MAIN_EXEC): $(MAIN_SRC)
-	@echo "$(YELLOW)🔨 Compilation du programme principal...$(NC)"
+	@echo "$(YELLOW) Compilation du programme principal...$(NC)"
 	$(CXX) $(CXXFLAGS) $(INCLUDE) $< -o $@
-	@echo "$(GREEN)✓ Programme principal compilé : $@$(NC)"
+	@echo "$(GREEN) Programme principal compilé : $@$(NC)"
 
 # ============================================================================
 # COMPILATION - TESTS
@@ -121,34 +117,34 @@ tests: $(TEST_RUNNER_EXEC) $(TEST_COMPLETE_EXEC) $(TEST_GEOMETRY_EXEC) \
 	@echo "$(GREEN)✓ Tous les tests compilés$(NC)"
 
 $(TEST_RUNNER_EXEC): $(TEST_RUNNER_SRC)
-	@echo "$(YELLOW)🔨 Compilation test_runner...$(NC)"
+	@echo "$(YELLOW) Compilation test_runner...$(NC)"
 	$(CXX) $(CXXFLAGS) $(INCLUDE) $< -o $@
-	@echo "$(GREEN)✓ test_runner compilé$(NC)"
+	@echo "$(GREEN) test_runner compilé$(NC)"
 
 $(TEST_COMPLETE_EXEC): $(TEST_DIR)/test_complete.cpp
-	@echo "$(YELLOW)🔨 Compilation test_complete...$(NC)"
+	@echo "$(YELLOW) Compilation test_complete...$(NC)"
 	$(CXX) $(CXXFLAGS) $(INCLUDE) $< -o $@
-	@echo "$(GREEN)✓ test_complete compilé$(NC)"
+	@echo "$(GREEN) test_complete compilé$(NC)"
 
 $(TEST_GEOMETRY_EXEC): $(TEST_DIR)/test_geometry.cpp
-	@echo "$(YELLOW)🔨 Compilation test_geometry...$(NC)"
+	@echo "$(YELLOW) Compilation test_geometry...$(NC)"
 	$(CXX) $(CXXFLAGS) $(INCLUDE) $< -o $@
-	@echo "$(GREEN)✓ test_geometry compilé$(NC)"
+	@echo "$(GREEN) test_geometry compilé$(NC)"
 
 $(TEST_EVENT_EXEC): $(TEST_DIR)/test_event.cpp
-	@echo "$(YELLOW)🔨 Compilation test_event...$(NC)"
+	@echo "$(YELLOW) Compilation test_event...$(NC)"
 	$(CXX) $(CXXFLAGS) $(INCLUDE) $< -o $@
-	@echo "$(GREEN)✓ test_event compilé$(NC)"
+	@echo "$(GREEN) test_event compilé$(NC)"
 
 $(TEST_COMPRESSOR_EXEC): $(TEST_DIR)/test_compressor.cpp
-	@echo "$(YELLOW)🔨 Compilation test_compressor...$(NC)"
+	@echo "$(YELLOW) Compilation test_compressor...$(NC)"
 	$(CXX) $(CXXFLAGS) $(INCLUDE) $< -o $@
-	@echo "$(GREEN)✓ test_compressor compilé$(NC)"
+	@echo "$(GREEN) test_compressor compilé$(NC)"
 
 $(TEST_SEGMENT_TREE_EXEC): $(TEST_DIR)/test_segment_tree.cpp
-	@echo "$(YELLOW)🔨 Compilation test_segment_tree...$(NC)"
+	@echo "$(YELLOW) Compilation test_segment_tree...$(NC)"
 	$(CXX) $(CXXFLAGS) $(INCLUDE) $< -o $@
-	@echo "$(GREEN)✓ test_segment_tree compilé$(NC)"
+	@echo "$(GREEN) test_segment_tree compilé$(NC)"
 
 # ============================================================================
 # EXÉCUTION - TESTS
@@ -156,9 +152,7 @@ $(TEST_SEGMENT_TREE_EXEC): $(TEST_DIR)/test_segment_tree.cpp
 
 test: tests
 	@echo ""
-	@echo "$(BLUE)╔════════════════════════════════════════════════════╗$(NC)"
-	@echo "$(BLUE)║  EXÉCUTION DE TOUS LES TESTS                      ║$(NC)"
-	@echo "$(BLUE)╚════════════════════════════════════════════════════╝$(NC)"
+	@echo "$(BLUE)  EXÉCUTION DE TOUS LES TESTS                      $(NC)"
 	@echo ""
 	@echo "$(YELLOW)━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━$(NC)"
 	@echo "$(YELLOW)  Module 0 : Géométrie$(NC)"
@@ -185,16 +179,14 @@ test: tests
 	@echo "$(YELLOW)━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━$(NC)"
 	@./$(TEST_COMPLETE_EXEC) || true
 	@echo ""
-	@echo "$(GREEN)╔════════════════════════════════════════════════════╗$(NC)"
-	@echo "$(GREEN)║  ✓ TOUS LES TESTS EXÉCUTÉS                        ║$(NC)"
-	@echo "$(GREEN)╚════════════════════════════════════════════════════╝$(NC)"
+	@echo "$(GREEN) TOUS LES TESTS EXÉCUTÉS                        $(NC)"
 
 # Test runner uniquement (compilation)
 test_runner: $(TEST_RUNNER_EXEC)
 
 # Exécuter le test runner
 run_test_runner: $(TEST_RUNNER_EXEC)
-	@echo "$(YELLOW)🧪 Exécution du test runner...$(NC)"
+	@echo "$(YELLOW) Exécution du test runner...$(NC)"
 	./$(TEST_RUNNER_EXEC)
 
 # ============================================================================
@@ -202,7 +194,7 @@ run_test_runner: $(TEST_RUNNER_EXEC)
 # ============================================================================
 
 run: $(MAIN_EXEC)
-	@echo "$(YELLOW)▶️  Exécution du programme principal...$(NC)"
+	@echo "$(YELLOW)  Exécution du programme principal...$(NC)"
 	@if [ -n "$(FILE)" ]; then \
 		./$(MAIN_EXEC) $(FILE); \
 	else \
@@ -212,14 +204,12 @@ run: $(MAIN_EXEC)
 
 # Mode interactif (lance le menu)
 interactive: $(MAIN_EXEC)
-	@echo "$(YELLOW)🎮 Lancement du mode interactif...$(NC)"
+	@echo "$(YELLOW) Lancement du mode interactif...$(NC)"
 	@./$(MAIN_EXEC)
 
 # Exécuter sur tous les exemples
 batch: $(MAIN_EXEC)
-	@echo "$(BLUE)╔════════════════════════════════════════════════════╗$(NC)"
-	@echo "$(BLUE)║  TESTS BATCH - TOUS LES EXEMPLES                  ║$(NC)"
-	@echo "$(BLUE)╚════════════════════════════════════════════════════╝$(NC)"
+	@echo "$(BLUE)  TESTS BATCH - TOUS LES EXEMPLES                  $(NC)"
 	@chmod +x run_all_tests.sh
 	./run_all_tests.sh
 
@@ -234,7 +224,7 @@ visualize:
 		echo "       make visualize FILE=results/simple.json INTERACTIVE=1"; \
 		exit 1; \
 	fi
-	@echo "$(YELLOW)🎨 Visualisation de $(FILE)...$(NC)"
+	@echo "$(YELLOW) Visualisation de $(FILE)...$(NC)"
 	@if [ -n "$(INTERACTIVE)" ]; then \
 		echo "$(CYAN)Mode interactif activé$(NC)"; \
 		python3 $(VIZ_FROM_JSON) $(FILE) --interactive; \
@@ -249,12 +239,12 @@ viz_interactive:
 		echo "Usage: make viz_interactive FILE=results/simple.json"; \
 		exit 1; \
 	fi
-	@echo "$(YELLOW)🎨 Visualisation interactive de $(FILE)...$(NC)"
+	@echo "$(YELLOW) Visualisation interactive de $(FILE)...$(NC)"
 	python3 $(VIZ_FROM_JSON) $(FILE) --interactive
 
 # Visualisation de tous les résultats (non-interactif)
 visualize_all:
-	@echo "$(YELLOW)🎨 Génération des visualisations...$(NC)"
+	@echo "$(YELLOW) Génération des visualisations...$(NC)"
 	@for json in $(RESULTS_DIR)/*.json; do \
 		echo "Visualizing $$json..."; \
 		python3 $(VIZ_FROM_JSON) $$json; \
@@ -265,7 +255,7 @@ visualize_all:
 # ============================================================================
 
 clean:
-	@echo "$(YELLOW)🧹 Nettoyage des fichiers compilés...$(NC)"
+	@echo "$(YELLOW) Nettoyage des fichiers compilés...$(NC)"
 	rm -f $(MAIN_EXEC)
 	rm -f $(TEST_RUNNER_EXEC)
 	rm -f $(TEST_COMPLETE_EXEC)
@@ -275,21 +265,19 @@ clean:
 	rm -f $(TEST_SEGMENT_TREE_EXEC)
 	rm -f *.o
 	rm -rf $(INCLUDE_DIR)/__pycache__
-	@echo "$(GREEN)✓ Nettoyage terminé$(NC)"
+	@echo "$(GREEN) Nettoyage terminé$(NC)"
 
 cleanall: clean
-	@echo "$(YELLOW)🧹 Nettoyage complet (y compris résultats)...$(NC)"
+	@echo "$(YELLOW) Nettoyage complet (y compris résultats)...$(NC)"
 	rm -f $(RESULTS_DIR)/*.json
-	@echo "$(GREEN)✓ Nettoyage complet terminé$(NC)"
+	@echo "$(GREEN) Nettoyage complet terminé$(NC)"
 
 # ============================================================================
 # UTILITAIRES
 # ============================================================================
 
 check:
-	@echo "$(BLUE)╔════════════════════════════════════════════════════╗$(NC)"
-	@echo "$(BLUE)║  VÉRIFICATION DE LA STRUCTURE                     ║$(NC)"
-	@echo "$(BLUE)╚════════════════════════════════════════════════════╝$(NC)"
+	@echo "$(BLUE) VÉRIFICATION DE LA STRUCTURE                     $(NC)"
 	@echo ""
 	@echo "$(YELLOW)Headers (.hpp):$(NC)"
 	@ls -1 $(INCLUDE_DIR)/*.hpp 2>/dev/null | sed 's/^/  /' || echo "  $(RED)Aucun trouvé$(NC)"
@@ -307,9 +295,7 @@ check:
 	@ls -1 $(RESULTS_DIR)/*.json 2>/dev/null | sed 's/^/  /' || echo "  $(RED)Aucun trouvé$(NC)"
 
 stats:
-	@echo "$(BLUE)╔════════════════════════════════════════════════════╗$(NC)"
-	@echo "$(BLUE)║  STATISTIQUES DU PROJET                           ║$(NC)"
-	@echo "$(BLUE)╚════════════════════════════════════════════════════╝$(NC)"
+	@echo "$(BLUE)  STATISTIQUES DU PROJET                           $(NC)"
 	@echo ""
 	@echo "$(YELLOW)Headers (.hpp):$(NC)"
 	@find $(INCLUDE_DIR) -name "*.hpp" -exec wc -l {} + 2>/dev/null | tail -1 | awk '{print "  " $$1 " lignes"}' || echo "  0 lignes"
@@ -324,30 +310,26 @@ stats:
 	@find docs -name "*.md" -exec wc -l {} + 2>/dev/null | tail -1 | awk '{print "  " $$1 " lignes"}' || echo "  0 lignes"
 
 deps:
-	@echo "$(BLUE)╔════════════════════════════════════════════════════╗$(NC)"
-	@echo "$(BLUE)║  VÉRIFICATION DES DÉPENDANCES                     ║$(NC)"
-	@echo "$(BLUE)╚════════════════════════════════════════════════════╝$(NC)"
+	@echo "$(BLUE)  VÉRIFICATION DES DÉPENDANCES                     $(NC)"
 	@echo ""
 	@printf "%-20s" "g++ (C++17):"
-	@which $(CXX) > /dev/null && echo "$(GREEN)✓ installé$(NC)" || echo "$(RED)✗ manquant$(NC)"
+	@which $(CXX) > /dev/null && echo "$(GREEN) installé$(NC)" || echo "$(RED)✗ manquant$(NC)"
 	@printf "%-20s" "make:"
-	@which make > /dev/null && echo "$(GREEN)✓ installé$(NC)" || echo "$(RED)✗ manquant$(NC)"
+	@which make > /dev/null && echo "$(GREEN) installé$(NC)" || echo "$(RED)✗ manquant$(NC)"
 	@printf "%-20s" "Python3:"
-	@which python3 > /dev/null && echo "$(GREEN)✓ installé$(NC)" || echo "$(RED)✗ manquant$(NC)"
+	@which python3 > /dev/null && echo "$(GREEN) installé$(NC)" || echo "$(RED)✗ manquant$(NC)"
 	@printf "%-20s" "matplotlib:"
-	@python3 -c "import matplotlib" 2>/dev/null && echo "$(GREEN)✓ installé$(NC)" || echo "$(RED)✗ manquant$(NC)"
+	@python3 -c "import matplotlib" 2>/dev/null && echo "$(GREEN) installé$(NC)" || echo "$(RED)✗ manquant$(NC)"
 	@printf "%-20s" "numpy:"
-	@python3 -c "import numpy" 2>/dev/null && echo "$(GREEN)✓ installé$(NC)" || echo "$(RED)✗ manquant$(NC)"
+	@python3 -c "import numpy" 2>/dev/null && echo "$(GREEN) installé$(NC)" || echo "$(RED)✗ manquant$(NC)"
 
 install_python:
-	@echo "$(YELLOW)📦 Installation des dépendances Python...$(NC)"
+	@echo "$(YELLOW) Installation des dépendances Python...$(NC)"
 	pip3 install matplotlib numpy
-	@echo "$(GREEN)✓ Dépendances Python installées$(NC)"
+	@echo "$(GREEN) Dépendances Python installées$(NC)"
 
 info:
-	@echo "$(BLUE)╔════════════════════════════════════════════════════╗$(NC)"
-	@echo "$(BLUE)║  KLEE SWEEP-LINE - INFORMATIONS                   ║$(NC)"
-	@echo "$(BLUE)╚════════════════════════════════════════════════════╝$(NC)"
+	@echo "$(BLUE)  KLEE SWEEP-LINE - INFORMATIONS                   $(NC)"
 	@echo ""
 	@echo "$(YELLOW)Configuration:$(NC)"
 	@echo "  Compilateur  : $(CXX)"
