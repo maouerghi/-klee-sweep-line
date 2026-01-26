@@ -140,17 +140,7 @@ make tests
 make test_runner
 ```
 
-### Compilation en mode debug
 
-```bash
-# Avec symboles debug + pas d'optimisation
-make debug
-
-# Puis utiliser avec gdb
-gdb ./src/main
-(gdb) run examples/simple.txt
-(gdb) backtrace
-```
 
 ### Nettoyage
 
@@ -225,7 +215,7 @@ Rectangles:
 Computing area...
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-✓ Total area: 175
+ Total area: 175
 
 Details:
   • Number of rectangles: 2

@@ -114,7 +114,7 @@ $(MAIN_EXEC): $(MAIN_SRC)
 
 tests: $(TEST_RUNNER_EXEC) $(TEST_COMPLETE_EXEC) $(TEST_GEOMETRY_EXEC) \
        $(TEST_EVENT_EXEC) $(TEST_COMPRESSOR_EXEC) $(TEST_SEGMENT_TREE_EXEC)
-	@echo "$(GREEN)✓ Tous les tests compilés$(NC)"
+	@echo "$(GREEN) Tous les tests compilés$(NC)"
 
 $(TEST_RUNNER_EXEC): $(TEST_RUNNER_SRC)
 	@echo "$(YELLOW) Compilation test_runner...$(NC)"
