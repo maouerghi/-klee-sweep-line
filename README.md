@@ -1,93 +1,556 @@
-# RectUnionSweepViz
+# KLEE SWEEP-LINE - GUIDE PROFESSIONNEL
 
+**Guide complet pour compiler, exécuter et utiliser le projet**
 
+---
 
-## Getting started
+##  TABLE DES MATIÈRES
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+1. [Présentation du projet](#présentation)
+2. [Installation rapide](#installation)
+3. [Compilation](#compilation)
+4. [Exécution](#exécution)
+5. [Tests](#tests)
+6. [Visualisation](#visualisation)
+7. [Structure du projet](#structure)
+8. [Référence des commandes](#référence)
+10. [Workflows recommandés](#workflows)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+##  PRÉSENTATION DU PROJET {#présentation}
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### Objectif
+
+Résoudre le **problème de mesure de Klee** : calculer l'aire totale couverte par l'union de n rectangles alignés sur les axes.
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/mayssawarghi389/rectunionsweepviz.git
-git branch -M main
-git push -uf origin main
+Entrée: n rectangles          Sortie: Aire de l'union
+┌────┐
+│ R1 │   ┌──────┐
+└────┘   │  R2  │             Aire = 175
+    ┌────┴──┐   │
+    │  R3   └───┘
+    └───────┘
 ```
 
-## Integrate with your tools
+### Algorithme
 
-* [Set up project integrations](https://gitlab.com/mayssawarghi389/rectunionsweepviz/-/settings/integrations)
+**Technique** : Ligne de balayage + Arbre de segments  
+**Complexité** : O(n log n) - optimal  
+**Langage** : C++17
 
-## Collaborate with your team
+### Modules
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```
+Module 0: Géométrie          (Rectangle, Point)
+Module 1: Événements         (START/END)
+Module 2: Compression        (Coordonnées → indices)
+Module 3: Arbre de segments  (Maintien couverture)
+Module 4: Algorithme complet (Sweep line)
+Module 5: Visualisation      (Python)
+```
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+##  INSTALLATION RAPIDE {#installation}
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Prérequis
 
-***
+```bash
+# Vérifier les dépendances
+make deps
+```
 
-# Editing this README
+**Requis :**
+- g++ ≥ 7.0 (support C++17)
+- make
+- Python3 ≥ 3.7 (pour visualisation)
+- matplotlib + numpy (pour visualisation)
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Installation (Linux/Ubuntu)
 
-## Suggestions for a good README
+```bash
+# Outils C++
+sudo apt-get update
+sudo apt-get install build-essential g++ make
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+# Python
+sudo apt-get install python3 python3-pip
 
-## Name
-Choose a self-explaining name for your project.
+# Bibliothèques Python
+pip3 install matplotlib numpy
+```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Vérification
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+```bash
+# Tout vérifier en une commande
+make deps
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+# Devrait afficher:
+# g++ (C++17):    ✓ installé
+# make:           ✓ installé
+# Python3:        ✓ installé
+# matplotlib:     ✓ installé
+# numpy:          ✓ installé
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+---
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+##  COMPILATION {#compilation}
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Compilation standard
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+```bash
+# Compiler tout (programme + tests)
+make all
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+**Sortie attendue :**
+```
+ Compilation du programme principal...
+ Programme principal compilé : src/main
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+ Compilation du test runner...
+ test_runner compilé
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
 
-## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Programme principal : src/main
+Test runner         : test_runner
+
+Pour exécuter:
+  ./src/main examples/simple.txt
+  make test
+  make help
+```
+
+### Compilation sélective
+
+```bash
+# Programme principal uniquement
+make main
+
+# Tests uniquement
+make tests
+
+# Test runner uniquement
+make test_runner
+```
+
+### Compilation en mode debug
+
+```bash
+# Avec symboles debug + pas d'optimisation
+make debug
+
+# Puis utiliser avec gdb
+gdb ./src/main
+(gdb) run examples/simple.txt
+(gdb) backtrace
+```
+
+### Nettoyage
+
+```bash
+# Nettoyer les fichiers compilés
+make clean
+
+# Nettoyer tout (y compris résultats JSON)
+make cleanall
+```
+
+### Recompilation complète
+
+```bash
+# Nettoyer puis recompiler
+make clean && make all
+```
+
+---
+
+##  EXÉCUTION {#exécution}
+
+### Méthode 1 : Directe
+
+```bash
+./src/main examples/simple.txt
+```
+
+### Méthode 2 : Via Makefile
+
+```bash
+make run FILE=examples/simple.txt
+```
+
+### Méthode 3 : Mode interactif
+
+```bash
+make interactive
+```
+
+**Menu interactif :**
+```
+         KLEE'S MEASURE PROBLEM SOLVER              
+        Interactive Mode                           
+
+Main Menu:
+  1. Enter rectangles manually
+  2. Load from file
+  3. Run example test
+  4. Run all examples
+  5. Show algorithm trace
+  6. Help / About
+  0. Exit
+
+Your choice:
+```
+
+### Sortie du programme
+
+**Exemple avec `simple.txt` (2 rectangles) :**
+
+```
+
+ KLEE'S MEASURE PROBLEM SOLVER                    
+
+Reading file: examples/simple.txt
+
+Rectangles:
+  [1] (0, 0) to (10, 10)
+  [2] (5, 5) to (15, 15)
+
+Computing area...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Total area: 175
+
+Details:
+  • Number of rectangles: 2
+  • Events generated: 4
+  • Unique Y-coordinates: 4
+  • Computation time: 0.12 ms
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+### Exemples disponibles
+
+| Fichier | Description | Rectangles | Aire attendue |
+|---------|-------------|------------|---------------|
+| `simple.txt` | Deux rectangles qui se chevauchent | 2 | 175 |
+| `complex.txt` | Configuration complexe | 8 | 358 |
+| `overlapping.txt` | Multiples chevauchements | 5 | 370 |
+| `grid.txt` | Grille 5×5 | 25 | 2500 |
+| `diagonal.txt` | Disposition diagonale | 10 | 1900 |
+| `stress.txt` | Test de performance | 41 | 25600 |
+
+### Exécuter tous les exemples
+
+```bash
+make batch
+```
+
+---
+
+##  TESTS {#tests}
+
+### Exécuter tous les tests
+
+```bash
+make test
+```
+
+**Sortie détaillée :**
+```
+
+  EXÉCUTION DE TOUS LES TESTS                      
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Module 0 : Géométrie
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Running Module 0 tests (Geometry)...
+
+[Test 1/10] Rectangle creation           ✓ PASS
+[Test 2/10] Rectangle validation         ✓ PASS
+[Test 3/10] Area calculation             ✓ PASS
+[Test 4/10] Overlap detection            ✓ PASS
+[Test 5/10] Point containment            ✓ PASS
+[Test 6/10] Edge cases                   ✓ PASS
+[Test 7/10] Negative coordinates         ✓ PASS
+[Test 8/10] Zero-area rectangles         ✓ PASS
+[Test 9/10] Large coordinates            ✓ PASS
+[Test 10/10] Rectangle equality          ✓ PASS
+
+Result: 10/10 tests passed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Module 1 : Événements
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[... tests pour modules 1, 2, 3, 4 ...]
+
+
+```
+
+### Tests par module
+
+```bash
+# Module 0 : Géométrie
+./tests/test_geometry
+
+# Module 1 : Événements
+./tests/test_event
+
+# Module 2 : Compression
+./tests/test_compressor
+
+# Module 3 : Arbre de segments
+./tests/test_segment_tree
+
+# Module 4 : Intégration
+./tests/test_complete
+```
+
+### Test runner
+
+```bash
+# Compiler et exécuter
+make run_test_runner
+
+# Ou directement
+./test_runner
+```
+
+---
+
+##  VISUALISATION {#visualisation}
+
+### Mode normal (vue statique)
+
+```bash
+make visualize FILE=results/simple.json
+```
+
+### Mode interactif (avec contrôles)
+
+```bash
+# Méthode 1 : Raccourci
+make viz_interactive FILE=results/simple.json
+
+# Méthode 2 : Flag INTERACTIVE
+make visualize FILE=results/simple.json INTERACTIVE=1
+
+# Méthode 3 : Direct Python
+python3 viz_from_json.py results/simple.json --interactive
+```
+
+### Interface interactive
+
+```
+┌─────────────────────────────────────────────────────┐
+│  KLEE SWEEP-LINE VISUALIZATION                      │
+├─────────────────────────────────────────────────────┤
+│  ┌───────────────┐  ┌──────────────────┐          │
+│  │  RECTANGLES   │  │  INFORMATIONS    │          │
+│  │  [2D Plot]    │  │  Étape: 3/8      │          │
+│  │               │  │  Position X: 5   │          │
+│  │  🔴 Ligne     │  │  Hauteur: 15     │          │
+│  │     rouge     │  │  Aire cumul: 50  │          │
+│  └───────────────┘  └──────────────────┘          │
+│                                                     │
+│  [◀ Prev] [▶ Play] [▶▶ Next] [⟲ Reset]            │
+│  [================== Slider ==================]    │
+└─────────────────────────────────────────────────────┘
+```
+
+**Contrôles :**
+- **◀ Previous** : Étape précédente
+- **▶ Play/Pause** : Animation automatique
+- **▶▶ Next** : Étape suivante
+- **⟲ Reset** : Retour au début
+- **Slider** : Navigation directe
+
+### Workflow complet avec visualisation
+
+```bash
+# 1. Compiler
+make all
+
+# 2. Exécuter (génère JSON automatiquement)
+./src/main examples/simple.txt
+
+# 3. Vérifier que JSON existe
+ls -l results/.simple.json
+
+# 4. Visualiser en mode interactif
+make viz_interactive FILE=results/simple.json
+```
+
+### Visualiser tous les résultats
+
+```bash
+make visualize_all
+```
+
+---
+
+##  STRUCTURE DU PROJET {#structure}
+
+### Arborescence
+
+```
+klee-sweep-line/
+│
+├── Makefile                  # Build automatisé
+├── .gitignore                # Fichiers à ignorer
+├── README.md                 # Documentation
+│
+├── include/                  # Headers C++ (5 modules)
+│   ├── geometry.hpp          # Module 0: Rectangle, Point
+│   ├── event.hpp             # Module 1: Event, EventGenerator
+│   ├── compressor.hpp        # Module 2: CoordinateCompression
+│   ├── segment_tree.hpp      # Module 3: SegmentTree
+│   ├── sweep_algorithm.hpp   # Module 4: KleeSolver
+│   ├── visualizer.py         # Visualiseur Python
+│   ├── interactive_viz.py    # Visualisation interactive
+│   └── __pycache__/          # Cache Python (ignoré)
+│
+├── src/                      # Sources C++
+│   ├── main.cpp              # Programme principal
+│   └── main                  # Exécutable (généré)
+│
+├── tests/                    # Tests unitaires
+│   ├── test_geometry.cpp     # Tests Module 0
+│   ├── test_event.cpp        # Tests Module 1
+│   ├── test_compressor.cpp   # Tests Module 2
+│   ├── test_segment_tree.cpp # Tests Module 3
+│   ├── test_complete.cpp     # Tests intégration
+│   └── test_*                # Exécutables (générés)
+│
+├── test_runner.cpp           # Runner tous les tests
+├── test_runner               # Exécutable (généré)
+│
+├── examples/                 # Fichiers de test
+│   ├── simple.txt            # 2 rectangles → 175
+│   ├── complex.txt           # 8 rectangles → 358
+│   ├── overlapping.txt       # 5 rectangles → 370
+│   ├── grid.txt              # 25 rectangles → 2500
+│   ├── diagonal.txt          # 10 rectangles → 1900
+│   └── stress.txt            # 41 rectangles → 25600
+│
+├── results/                  # Résultats JSON (générés)
+│   ├── simple.json
+│   ├── complex.json
+│   └── ...
+│
+├── docs/                     # Documentation
+│   ├── ALGORITHM.md
+│   ├── MODULE_0.md
+│   ├── MODULE_1.md
+│   └── ...
+│
+├── run_all_tests.sh          # Script batch tests
+└── viz_from_json.py          # Visualisation depuis JSON
+```
+
+### Format des fichiers d'entrée
+
+```
+<nombre de rectangles>
+<x1> <y1> <x2> <y2>
+<x1> <y1> <x2> <y2>
+...
+```
+
+**Exemple (`simple.txt`) :**
+```
+2
+0 0 10 10
+5 5 15 15
+```
+
+### Format des fichiers JSON (sortie)
+
+```json
+{
+  "rectangles": [
+    {"x1": 0, "y1": 0, "x2": 10, "y2": 10},
+    {"x1": 5, "y1": 5, "x2": 15, "y2": 15}
+  ],
+  "events": [ ... ],
+  "sweep_steps": [
+    {
+      "x": 0,
+      "height": 10,
+      "area": 0,
+      "active_intervals": [[0, 10]]
+    },
+    ...
+  ],
+  "total_area": 175
+}
+```
+
+---
+
+##  RÉFÉRENCE DES COMMANDES {#référence}
+
+### Compilation
+
+| Commande | Description |
+|----------|-------------|
+| `make all` | Compile tout (programme + tests) |
+| `make main` | Compile le programme principal |
+| `make tests` | Compile tous les tests |
+| `make test_runner` | Compile le test runner |
+| `make debug` | Compile en mode debug |
+| `make clean` | Nettoie les fichiers compilés |
+| `make cleanall` | Nettoie tout (y compris JSON) |
+
+### Exécution
+
+| Commande | Description |
+|----------|-------------|
+| `make run FILE=<file>` | Exécute sur un fichier |
+| `make interactive` | Lance le mode interactif |
+| `make batch` | Exécute sur tous les exemples |
+| `./src/main <file>` | Exécution directe |
+
+### Tests
+
+| Commande | Description |
+|----------|-------------|
+| `make test` | Compile et exécute tous les tests |
+| `make run_test_runner` | Exécute le test runner |
+| `./tests/test_geometry` | Test Module 0 |
+| `./tests/test_event` | Test Module 1 |
+| `./tests/test_compressor` | Test Module 2 |
+| `./tests/test_segment_tree` | Test Module 3 |
+| `./tests/test_complete` | Test Module 4 |
+
+### Visualisation
+
+| Commande | Description |
+|----------|-------------|
+| `make visualize FILE=<json>` | Visualisation normale |
+| `make viz_interactive FILE=<json>` | Visualisation interactive |
+| `make visualize FILE=<json> INTERACTIVE=1` | Alternative interactif |
+| `make visualize_all` | Visualiser tous les JSON |
+
+### Utilitaires
+
+| Commande | Description |
+|----------|-------------|
+| `make help` | Affiche l'aide complète |
+| `make check` | Vérifie la structure |
+| `make deps` | Vérifie les dépendances |
+| `make stats` | Affiche les statistiques |
+| `make info` | Informations projet |
+| `make install_python` | Installe dépendances Python |
+
+---
